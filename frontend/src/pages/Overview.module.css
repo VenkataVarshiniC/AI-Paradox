@@ -1,0 +1,58 @@
+.heroBar {
+  margin-bottom: 24px;
+}
+
+.heroBarHead {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.heroBarCaption {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--ink);
+  max-width: 560px;
+  line-height: 1.4;
+}
+
+.statGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.twoCol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.footnote {
+  background: var(--ink);
+  border: none;
+}
+
+.footnote :global(.eyebrow) {
+  color: var(--caption-on-dark);
+}
+
+.footnote h2 {
+  color: var(--paper);
+}
+
+.footnoteText {
+  font-size: 13px;
+  line-height: 1.7;
+  color: rgba(245, 243, 238, 0.75);
+  max-width: 720px;
+}
+
+@media (max-width: 880px) {
+  .statGrid { grid-template-columns: repeat(2, 1fr); }
+  .twoCol { grid-template-columns: 1fr; }
+}
