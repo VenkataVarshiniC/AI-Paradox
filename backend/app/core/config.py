@@ -1,6 +1,9 @@
 from pydantic_settings import BaseSettings
 from typing import List
+from pathlib import Path
 import json
+
+BASE_DIR = Path(__file__).resolve().parent.parent.parent  # backend/
 
 
 class Settings(BaseSettings):
@@ -21,7 +24,7 @@ class Settings(BaseSettings):
     SCALER_PATH: str = "app/ml/models/scaler.joblib"
 
     class Config:
-        env_file = ".env"
+        env_file = str(BASE_DIR / ".env")
         env_file_encoding = "utf-8"
 
     # Parse ALLOWED_ORIGINS if it's a JSON string
@@ -33,3 +36,7 @@ class Settings(BaseSettings):
 
 
 settings = Settings()
+
+if settings.DEBUG:
+    print(f"[config] Loaded .env from: {BASE_DIR / '.env'}")
+    print(f"[config] DATABASE_URL: {settings.DATABASE_URL}")
