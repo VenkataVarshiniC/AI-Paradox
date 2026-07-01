@@ -1,56 +1,55 @@
 .loading {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 48px 0;
   justify-content: center;
-  color: var(--caption);
-  font-size: 13px;
+  gap: 12px;
+  padding: 64px 0;
+  color: var(--text-lo);
+  font-size: 14px;
 }
 
 .spinner {
-  width: 16px;
-  height: 16px;
-  border: 2px solid var(--hairline);
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--border-dark);
   border-top-color: var(--violet);
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
 }
 
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
+@keyframes spin { to { transform: rotate(360deg); } }
 
 .error {
-  padding: 32px 24px;
-  border: 1px solid var(--signal-neg);
-  border-radius: var(--radius-md);
-  background: rgba(209, 67, 67, 0.05);
+  padding: 32px;
+  border: 1px solid rgba(255, 77, 109, 0.3);
+  border-radius: var(--r-md);
+  background: rgba(255, 77, 109, 0.06);
 }
 
 .errorTitle {
   font-family: var(--font-display);
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--signal-neg);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--coral);
+  margin-bottom: 6px;
 }
 
 .errorMsg {
   font-size: 13px;
-  color: var(--caption);
-  margin-top: 6px;
+  color: var(--text-lo);
+  line-height: 1.6;
 }
 
-.retryBtn {
-  margin-top: 14px;
-  padding: 8px 16px;
-  background: var(--ink);
-  color: var(--paper);
-  border-radius: var(--radius-sm);
-  font-size: 12.5px;
+.retry {
+  margin-top: 16px;
+  padding: 9px 20px;
+  background: var(--void-card);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--r-full);
+  color: var(--text-hi);
+  font-size: 13px;
   font-weight: 500;
+  transition: border-color 0.2s;
 }
 
-.retryBtn:hover {
-  background: var(--ink-soft);
-}
+.retry:hover { border-color: var(--violet); }

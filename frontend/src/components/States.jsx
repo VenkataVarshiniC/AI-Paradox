@@ -1,6 +1,6 @@
 import styles from './States.module.css'
 
-export function Loading({ label = 'Loading data…' }) {
+export function Loading({ label = 'Loading…' }) {
   return (
     <div className={styles.loading}>
       <div className={styles.spinner} />
@@ -12,13 +12,9 @@ export function Loading({ label = 'Loading data…' }) {
 export function ErrorState({ message, onRetry }) {
   return (
     <div className={styles.error}>
-      <div className={styles.errorTitle}>Couldn't load this data</div>
-      <p className={styles.errorMsg}>{message || 'Check that the backend API is running on port 8000.'}</p>
-      {onRetry && (
-        <button className={styles.retryBtn} onClick={onRetry}>
-          Try again
-        </button>
-      )}
+      <p className={styles.errorTitle}>Couldn't load data</p>
+      <p className={styles.errorMsg}>{message || 'Make sure the backend is running on port 8000.'}</p>
+      {onRetry && <button className={styles.retry} onClick={onRetry}>Try again</button>}
     </div>
   )
 }
