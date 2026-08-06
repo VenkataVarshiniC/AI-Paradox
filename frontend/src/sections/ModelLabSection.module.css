@@ -1,0 +1,63 @@
+.section { padding: 120px 0; position: relative; overflow: hidden; }
+.blob { position: absolute; top: -100px; left: -200px; width: 600px; height: 600px; background: radial-gradient(ellipse, rgba(124,92,255,0.1) 0%, transparent 70%); pointer-events: none; }
+.inner { width: 100%; }
+.heading { font-family: var(--font-display); font-size: clamp(36px,5vw,64px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; margin: 16px 0 18px; }
+.sub { font-size: 17px; color: var(--text-mid); max-width: 580px; line-height: 1.65; margin-bottom: 36px; }
+.tabs { display: flex; gap: 4px; background: rgba(250,250,250,0.04); border: 1px solid var(--border-dark); border-radius: var(--r-full); padding: 4px; margin-bottom: 32px; flex-wrap: wrap; }
+.tab, .tabActive { padding: 9px 20px; border-radius: var(--r-full); font-size: 13.5px; font-weight: 500; color: var(--text-lo); transition: all 0.2s var(--ease); }
+.tab:hover { color: var(--text-hi); }
+.tabActive { background: var(--text-hi); color: var(--void); }
+.card { background: var(--void-card); border: 1px solid var(--border-dark); border-radius: var(--r-lg); padding: 28px; margin-bottom: 16px; }
+.card:hover { border-color: rgba(124,92,255,0.25); }
+.cardHead { margin-bottom: 20px; }
+.cardTitle { display: block; font-family: var(--font-display); font-size: 16px; font-weight: 600; color: var(--text-hi); margin-bottom: 4px; }
+.cardSub { font-size: 12.5px; color: var(--text-lo); font-family: var(--font-mono); }
+.twoCol { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.championBadge { display: flex; align-items: center; gap: 14px; background: rgba(0,224,164,0.08); border: 1px solid rgba(0,224,164,0.25); border-radius: var(--r-md); padding: 16px 20px; margin-bottom: 24px; }
+.champIcon { font-size: 24px; }
+.champName { font-family: var(--font-display); font-size: 17px; font-weight: 600; color: var(--mint); margin-bottom: 4px; }
+.champStats { font-family: var(--font-mono); font-size: 12px; color: var(--text-mid); }
+.tableWrap { overflow-x: auto; margin-bottom: 28px; }
+.table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.table th { text-align: left; padding: 10px 14px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-lo); border-bottom: 1px solid var(--border-dark); white-space: nowrap; background: rgba(250,250,250,0.02); }
+.table td { padding: 10px 14px; border-bottom: 1px solid rgba(250,250,250,0.04); white-space: nowrap; }
+.table tbody tr:hover td { background: rgba(124,92,255,0.05); }
+.table tbody tr:last-child td { border-bottom: none; }
+.champRow td { background: rgba(0,224,164,0.04) !important; }
+.rankCell { font-family: var(--font-mono); font-size: 12px; color: var(--text-lo); }
+.modelName { display: flex; align-items: center; gap: 8px; font-weight: 500; color: var(--text-hi); }
+.modelDot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.metricCell { display: flex; flex-direction: column; gap: 2px; }
+.metricSub { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-lo); }
+.mono { font-family: var(--font-mono); font-size: 12.5px; color: var(--text-mid); }
+.chartTitle { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-lo); margin-bottom: 12px; }
+.fiList { display: flex; flex-direction: column; gap: 10px; }
+.fiRow { display: flex; align-items: center; gap: 12px; }
+.fiLabel { font-size: 12px; color: var(--text-mid); width: 220px; flex-shrink: 0; display: flex; align-items: center; gap: 6px; }
+.engBadge { font-family: var(--font-mono); font-size: 9px; background: rgba(0,224,164,0.12); color: var(--mint); padding: 2px 6px; border-radius: 4px; letter-spacing: 0.04em; }
+.fiTrack { flex: 1; height: 8px; background: rgba(250,250,250,0.06); border-radius: 4px; overflow: hidden; }
+.fiFill { height: 100%; border-radius: 4px; }
+.fiPct { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--text-hi); width: 42px; text-align: right; }
+.fiNote { font-size: 12px; color: var(--text-lo); margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-dark); }
+.shapRow { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.shapLabel { font-size: 11.5px; color: var(--text-mid); width: 180px; flex-shrink: 0; }
+.shapBarWrap { flex: 1; height: 7px; background: rgba(250,250,250,0.06); border-radius: 4px; overflow: hidden; }
+.shapBarPos { height: 100%; background: linear-gradient(90deg, var(--violet), var(--mint)); border-radius: 4px; }
+.shapVal { font-family: var(--font-mono); font-size: 11px; color: var(--text-lo); width: 48px; text-align: right; }
+.shapNote { font-size: 11.5px; color: var(--text-lo); font-family: var(--font-mono); margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border-dark); }
+.shapExplainer { display: flex; flex-direction: column; gap: 20px; }
+.shapExItem { display: flex; gap: 14px; }
+.shapExNum { font-family: var(--font-display); font-size: 28px; font-weight: 700; line-height: 1; width: 28px; flex-shrink: 0; }
+.shapExTitle { font-weight: 600; font-size: 13.5px; color: var(--text-hi); margin-bottom: 5px; }
+.shapExText { font-size: 12.5px; color: var(--text-lo); line-height: 1.65; }
+.shapCallout { background: rgba(124,92,255,0.08); border: 1px solid rgba(124,92,255,0.2); border-radius: var(--r-sm); padding: 12px 14px; font-size: 13px; color: var(--text-mid); line-height: 1.6; }
+.featGroup { margin-bottom: 16px; }
+.featGroupName { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--violet-bright); margin-bottom: 8px; }
+.featTags { display: flex; flex-wrap: wrap; gap: 6px; }
+.featTag { font-family: var(--font-mono); font-size: 11px; background: rgba(250,250,250,0.05); border: 1px solid var(--border-dark); border-radius: 4px; padding: 3px 8px; color: var(--text-mid); }
+.cwRow { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.cwLabel { font-size: 12px; color: var(--text-mid); width: 140px; flex-shrink: 0; text-transform: capitalize; }
+.cwTrack { flex: 1; height: 6px; background: rgba(250,250,250,0.06); border-radius: 3px; overflow: hidden; }
+.cwFill { height: 100%; background: var(--violet); border-radius: 3px; max-width: 100%; }
+.cwVal { font-family: var(--font-mono); font-size: 12px; color: var(--text-hi); width: 36px; text-align: right; }
+@media (max-width: 900px) { .twoCol { grid-template-columns: 1fr; } }

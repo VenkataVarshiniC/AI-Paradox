@@ -1,16 +1,14 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
-
 from app.core.database import get_db
 from app.core.security import create_access_token, get_current_user
 from app.schemas.user import UserCreate, UserLogin, UserOut, Token
 from app.services.auth_service import create_user, authenticate_user, get_user_by_email
-from app.models.user import User
 
 router = APIRouter()
 
 
-@router.post("/signup", response_model=Token, status_code=status.HTTP_201_CREATED)
+@router.post("/signup", response_model=Token, status_code=201)
 def signup(payload: UserCreate, db: Session = Depends(get_db)):
     if get_user_by_email(db, payload.email):
         raise HTTPException(status_code=400, detail="Email already registered")
@@ -29,5 +27,5 @@ def login(payload: UserLogin, db: Session = Depends(get_db)):
 
 
 @router.get("/me", response_model=UserOut)
-def get_me(current_user: User = Depends(get_current_user)):
+def me(current_user=Depends(get_current_user)):
     return current_user

@@ -3,10 +3,13 @@ import { motion, useScroll, useSpring } from 'framer-motion'
 import styles from './Nav.module.css'
 
 const LINKS = [
-  { id: 'thesis', label: 'Thesis' },
-  { id: 'drivers', label: 'Drivers' },
-  { id: 'simulator', label: 'Simulator' },
-  { id: 'explorer', label: 'Explorer' },
+  { id: 'thesis',   label: 'Thesis'    },
+  { id: 'drivers',  label: 'Drivers'   },
+  { id: 'lab',      label: 'Model Lab' },
+  { id: 'causal',   label: 'Causal'    },
+  { id: 'simulator',label: 'Simulator' },
+  { id: 'deepdive', label: 'Deep Dive' },
+  { id: 'explorer', label: 'Explorer'  },
 ]
 
 export default function Nav() {
@@ -24,13 +27,13 @@ export default function Nav() {
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
+        entries.forEach(entry => {
           if (entry.isIntersecting) setActive(entry.target.id)
         })
       },
       { rootMargin: '-40% 0px -55% 0px' }
     )
-    LINKS.forEach((l) => {
+    LINKS.forEach(l => {
       const el = document.getElementById(l.id)
       if (el) observer.observe(el)
     })
@@ -51,12 +54,9 @@ export default function Nav() {
             <span className={styles.brandText}>Adoption Paradox</span>
           </button>
           <nav className={styles.links}>
-            {LINKS.map((l) => (
-              <button
-                key={l.id}
-                onClick={() => scrollTo(l.id)}
-                className={active === l.id ? styles.linkActive : styles.link}
-              >
+            {LINKS.map(l => (
+              <button key={l.id} onClick={() => scrollTo(l.id)}
+                className={active === l.id ? styles.linkActive : styles.link}>
                 {l.label}
               </button>
             ))}

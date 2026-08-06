@@ -1,18 +1,17 @@
 from pydantic_settings import BaseSettings
 from typing import List
 from pathlib import Path
-import json
 
-BASE_DIR = Path(__file__).resolve().parent.parent.parent  # backend/
+BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
 
 class Settings(BaseSettings):
     APP_ENV: str = "development"
-    APP_NAME: str = "AI Adoption Paradox API"
-    APP_VERSION: str = "1.0.0"
+    APP_NAME: str = "AI Adoption Paradox API v2"
+    APP_VERSION: str = "2.0.0"
     DEBUG: bool = True
 
-    DATABASE_URL: str = "postgresql://postgres:password@localhost:5432/ai_adoption_db"
+    DATABASE_URL: str = "postgresql://postgres:password@localhost:5432/ai_adoption_v2"
 
     SECRET_KEY: str = "dev-secret-key-change-in-production-min-32-chars"
     ALGORITHM: str = "HS256"
@@ -20,23 +19,20 @@ class Settings(BaseSettings):
 
     ALLOWED_ORIGINS: List[str] = ["http://localhost:3000", "http://localhost:5173"]
 
-    MODEL_PATH: str = "app/ml/models/roi_model.joblib"
-    SCALER_PATH: str = "app/ml/models/scaler.joblib"
+    REDIS_URL: str = "redis://localhost:6379/0"
+    USE_REDIS: bool = False
 
-    class Config:
-        env_file = str(BASE_DIR / ".env")
-        env_file_encoding = "utf-8"
+    MLFLOW_TRACKING_URI: str = "./mlruns"
+    MLFLOW_EXPERIMENT_NAME: str = "ai-adoption-paradox"
 
-    # Parse ALLOWED_ORIGINS if it's a JSON string
-    @classmethod
-    def parse_origins(cls, v):
-        if isinstance(v, str):
-            return json.loads(v)
-        return v
+    MODEL_DIR: str = "app/ml/models"
+    N_COMPANIES: int = 1500
+    RANDOM_SEED: int = 42
+
+    model_config = {"protected_namespaces": (), "env_file": str(BASE_DIR / ".env"), "env_file_encoding": "utf-8"}
 
 
 settings = Settings()
 
 if settings.DEBUG:
-    print(f"[config] Loaded .env from: {BASE_DIR / '.env'}")
-    print(f"[config] DATABASE_URL: {settings.DATABASE_URL}")
+    print(f"[config] ENV={settings.APP_ENV} | DB={settings.DATABASE_URL[:40]}...")

@@ -7,7 +7,7 @@ services:
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: password
-      POSTGRES_DB: ai_adoption_db
+      POSTGRES_DB: ai_adoption_v2
     ports:
       - "5432:5432"
     volumes:
@@ -16,14 +16,14 @@ services:
       test: ["CMD-SHELL", "pg_isready -U postgres"]
       interval: 5s
       timeout: 5s
-      retries: 5
+      retries: 10
 
   api:
     build: .
     restart: unless-stopped
     env_file: .env
     environment:
-      DATABASE_URL: postgresql://postgres:password@db:5432/ai_adoption_db
+      DATABASE_URL: postgresql://postgres:password@db:5432/ai_adoption_v2
     ports:
       - "8000:8000"
     depends_on:
@@ -31,9 +31,11 @@ services:
         condition: service_healthy
     volumes:
       - .:/app
+      - model_cache:/app/app/ml/models
     command: >
       sh -c "python -m app.db.seed &&
              uvicorn main:app --host 0.0.0.0 --port 8000 --reload"
 
 volumes:
   pgdata:
+  model_cache:

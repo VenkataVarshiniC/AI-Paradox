@@ -1,5 +1,5 @@
 from pydantic import BaseModel, Field
-from typing import Optional, List
+from typing import Optional, List, Dict
 from datetime import datetime
 
 
@@ -15,31 +15,46 @@ class SimulatorInput(BaseModel):
     ai_investment_m: float = Field(..., ge=0)
     pilot_count: int = Field(..., ge=1)
     session_id: Optional[str] = None
+    include_shap: bool = False
+    include_causal: bool = False
 
 
 class GapItem(BaseModel):
     feature: str
     label: str
     current_score: float
-    max_score: float = 10.0
+    target_score: float
+    gap: float
     importance_pct: float
-    roi_uplift_if_maxed: float
+    estimated_roi_uplift: float
 
 
 class SimulatorResult(BaseModel):
     predicted_roi: float
+    roi_lower_80: float
+    roi_upper_80: float
+    roi_lower_95: float
+    roi_upper_95: float
     predicted_tier: str
+    capability_composite: float
+    model_used: str
+    model_r2: Optional[float] = None
     gap_analysis: List[GapItem]
-    peer_comparison: dict  # avg scores for same tier
-    benchmark: dict        # high performer avg scores
+    peer_comparison: Dict
+    benchmark: Dict
     recommendation: str
+    shap_waterfall: Optional[List[Dict]] = None
+    causal_counterfactual: Optional[Dict] = None
+    engineered_features: Optional[Dict] = None
+
+    model_config = {"protected_namespaces": ()}
 
 
 class SimulationHistoryOut(BaseModel):
     id: int
     predicted_roi: float
     predicted_tier: str
+    model_used: Optional[str] = None
     created_at: datetime
 
-    class Config:
-        from_attributes = True
+    model_config = {"from_attributes": True, "protected_namespaces": ()}

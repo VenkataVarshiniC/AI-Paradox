@@ -22,16 +22,10 @@ class UserOut(BaseModel):
     role: str
     is_active: bool
     created_at: datetime
-
-    class Config:
-        from_attributes = True
+    model_config = {"from_attributes": True}
 
 
 class Token(BaseModel):
     access_token: str
     token_type: str = "bearer"
     user: UserOut
-
-
-class TokenData(BaseModel):
-    user_id: Optional[int] = None

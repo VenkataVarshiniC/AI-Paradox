@@ -6,6 +6,7 @@ from datetime import datetime
 class CompanyBase(BaseModel):
     industry: str
     company_size: str
+    region: Optional[str] = None
     ai_investment_m: float = Field(..., ge=0)
     pilot_count: int = Field(..., ge=0)
     data_quality_score: float = Field(..., ge=0, le=10)
@@ -22,7 +23,8 @@ class CompanyBase(BaseModel):
 class CompanyCreate(CompanyBase):
     company_id: Optional[str] = None
     name: Optional[str] = None
-    roi_pct: Optional[float] = None  # if known; else model predicts
+    roi_pct: Optional[float] = None
+    year: Optional[int] = 2024
 
 
 class CompanyUpdate(BaseModel):
@@ -44,13 +46,16 @@ class CompanyUpdate(BaseModel):
 class CompanyOut(CompanyBase):
     id: int
     company_id: str
-    name: Optional[str]
+    year: int
+    name: Optional[str] = None
     capability_tier: str
     roi_pct: float
+    capability_composite: Optional[float] = None
+    synergy_index: Optional[float] = None
+    org_readiness_score: Optional[float] = None
     created_at: datetime
 
-    class Config:
-        from_attributes = True
+    model_config = {"from_attributes": True, "protected_namespaces": ()}
 
 
 class CompanyListOut(BaseModel):

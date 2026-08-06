@@ -1,18 +1,48 @@
+# Web framework
 fastapi==0.111.0
 uvicorn[standard]==0.29.0
+python-multipart==0.0.9
+httpx==0.27.0
+
+# Database
 sqlalchemy==2.0.30
 alembic==1.13.1
 psycopg2-binary==2.9.9
+
+# Auth & Config
 python-dotenv==1.0.1
 pydantic==2.7.1
 pydantic-settings==2.2.1
-pandas==2.2.2
-numpy==1.26.4
-scikit-learn==1.4.2
-joblib==1.4.2
 passlib[bcrypt]==1.7.4
 python-jose[cryptography]==3.3.0
-python-multipart==0.0.9
-httpx==0.27.0
+
+# Core ML — numpy 1.26.4 already installed, everything else compatible with it
+numpy==1.26.4
+pandas==2.2.2
+scikit-learn==1.4.2
+scipy==1.13.0
+joblib==1.4.2
+
+# Advanced ML models
+lightgbm==4.3.0
+xgboost==2.0.3
+
+# Explainability — 0.45.1 works with numpy 1.26.4
+shap==0.45.1
+
+# Causal inference — 0.12 works with numpy 1.26.4, unlike 0.14 which needs numpy>2
+dowhy==0.12
+networkx==3.3
+
+# Hyperparameter optimization
+optuna==3.6.1
+
+# Stats
+statsmodels==0.14.2
+
+# Redis (optional caching)
+redis==5.0.4
+
+# Testing
 pytest==8.2.0
 pytest-asyncio==0.23.6
