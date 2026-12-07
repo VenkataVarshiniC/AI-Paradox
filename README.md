@@ -22,7 +22,7 @@ A research-grade, full-stack analytics platform that quantifies the organization
 | Change management | 14.2% |
 | Data quality | 13.0% |
 
-A Gradient Boosting model trained on 1,500 companies achieves R²=0.886. SHAP values explain every individual prediction. DoWhy causal inference estimates that improving process redesign by 1 point **causally** increases ROI by 8.67% — not just correlates with it.
+On a synthetic dataset of 1,500 companies, the champion model (RandomForest) reaches a test R² of 0.886. SHAP values explain every individual prediction. DoWhy backdoor adjustment estimates that raising process redesign by 1 point increases ROI by 8.67%, an estimate that holds only under the assumed causal graph and on synthetic data.
 
 ---
 
